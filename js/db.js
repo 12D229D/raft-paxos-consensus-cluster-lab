@@ -172,7 +172,7 @@ export class ClusterDatabase {
      * Exporta el estado a un archivo descargable SQL o JSON
      */
     exportSqlDump() {
-        let sql = `-- Codex Raft & Paxos Consensus Lab SQL Dump\n-- Generado: ${new Date().toISOString()}\n\n`;
+        let sql = `-- Future Systems Raft & Paxos Consensus Lab SQL Dump\n-- Generado: ${new Date().toISOString()}\n\n`;
         this.wal.forEach(w => {
             sql += `INSERT INTO raft_wal_entries (node_id, log_index, term, command, command_key, command_value, is_committed) VALUES ('${w.nodeId}', ${w.logIndex}, ${w.term}, '${w.command}', ${w.commandKey ? `'${w.commandKey}'` : 'NULL'}, ${w.commandValue ? `'${w.commandValue}'` : 'NULL'}, ${w.isCommitted});\n`;
         });
